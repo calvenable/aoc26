@@ -1,6 +1,6 @@
 ﻿namespace HelperFunctions
 {
-    public class Class1
+    public class Grids
     {
         public static int Add(int x, int y)
         {

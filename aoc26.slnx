@@ -1,3 +1,10 @@
 <Solution>
+  <Folder Name="/Day01/">
+    <File Path="Day01/input.txt" />
+    <File Path="Day01/testCase1.txt" />
+    <File Path="Day01/testCase2.txt" />
+    <Project Path="Day01/Day01.Tests/Day01.Tests.csproj" />
+    <Project Path="Day01/Day01/Day01.csproj" />
+  </Folder>
   <Project Path="HelperFunctions/HelperFunctions.csproj" />
 </Solution>
