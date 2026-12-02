@@ -1,4 +1,4 @@
-﻿// Advent of Code 2026 - [DAY]]
+﻿// Advent of Code 2026 - [DAY]
 
 using System;
 using HelperFunctions;

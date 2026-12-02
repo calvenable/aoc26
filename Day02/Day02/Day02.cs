@@ -1,4 +1,4 @@
-// Advent of Code 2026 - Day02]
+// Advent of Code 2026 - Day02
 
 using System;
 using HelperFunctions;
@@ -9,15 +9,23 @@ public static class Day02
 {
     public static int PartOne(string filePath)
     {
-        int distanceMoved = 0;
-        char currentWaypoint = 'r';
-        Console.WriteLine((3 - 5) % 6);
+        string program = "";
         foreach (string line in File.ReadLines(filePath))
         {
-            foreach (char c in line) {
-                distanceMoved += distanceBetween(currentWaypoint, c);
-                currentWaypoint = c;
-            }
+            program += line;
+        }
+
+        return calculateDistanceMoved(program);
+    }
+
+    private static int calculateDistanceMoved(string program)
+    {
+        int distanceMoved = 0;
+        char currentWaypoint = 'r';
+        foreach (char c in program)
+        {
+            distanceMoved += distanceBetween(currentWaypoint, c);
+            currentWaypoint = c;
         }
 
         return distanceMoved;
@@ -35,6 +43,13 @@ public static class Day02
         return mod(endIndex - startIndex, 6);
     }
 
+    /// <summary>
+    /// Modulus function that rolls negative numbers around to be positive.
+    /// e.g. -2 % 6 = 4
+    /// </summary>
+    /// <param name="x">the number to operate on</param>
+    /// <param name="m">The base</param>
+    /// <returns>x % m with negative roll round.</returns>
     private static int mod(int x, int m)
     {
         return (x % m + m) % m;
@@ -54,14 +69,6 @@ public static class Day02
             bestProgram += String.Concat(Enumerable.Repeat(c, program.Count(c)));
         }
 
-        int distanceMoved = 0;
-        char currentWaypoint = 'r';
-        foreach (char c in bestProgram)
-        {
-            distanceMoved += distanceBetween(currentWaypoint, c);
-            currentWaypoint = c;
-        }
-
-        return distanceMoved;
+        return calculateDistanceMoved(bestProgram);
     }
 }
