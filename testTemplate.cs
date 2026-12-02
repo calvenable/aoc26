@@ -35,7 +35,7 @@ public class [DAY]Test
     [Fact(Skip = "No second test case")]
     public void TestPartTwo_MyTestInput()
     {
-        Assert.Equal(1234, [DAY].PartOne(@"C:\Users\calve\source\repos\aoc26\[DAY]\testCase2.txt"));
+        Assert.Equal(1234, [DAY].PartTwo(@"C:\Users\calve\source\repos\aoc26\[DAY]\testCase2.txt"));
     }
 
     [Fact]
