@@ -14,6 +14,26 @@ namespace HelperFunctions
             this.y = y;
         }
 
+        public Point2D Add(Point2D other)
+        {
+            return new Point2D(this.x + other.x, this.y + other.y);
+        }
+
+        public Point2D Subtract(Point2D other)
+        {
+            return new Point2D(this.x - other.x, this.y - other.y);
+        }
+
+        public Point2D Multiply(Point2D other)
+        {
+            return new Point2D(this.x * other.x, this.y * other.y);
+        }
+
+        public Point2D Flip()
+        {
+            return new Point2D(this.y, this.x);
+        }
+
         public override bool Equals(object? obj)
         {
             return Equals(obj as Point2D);

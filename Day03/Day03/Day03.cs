@@ -74,11 +74,70 @@ public static class Day03
 
     public static int PartTwo(string filePath)
     {
+        int totalSquares = 0;
+        int maxYIndex, maxXIndex;
+
+        List<List<int>> treesByY = new();
+        int y = 0;
         foreach (string line in File.ReadLines(filePath))
         {
-            //Process
+            treesByY.Add(new List<int>());
+            int x = 0;
+            foreach (char c in line)
+            {
+                if (c == '#')
+                {
+                    treesByY[y].Add(x);
+                }
+                x++;
+            }
+            y++;
+            maxXIndex = x - 1;
+        }
+        maxYIndex = y - 1;
+
+        for (int startY = 0; startY < treesByY.Count; startY++)
+        {
+            for (int startXIndex = 0;  startXIndex < treesByY[startY].Count; startXIndex++)
+            {
+                Point2D startingTree = new(treesByY[startY][startXIndex], startY);
+                for (int nextY = startY; nextY < treesByY.Count; nextY++)
+                {
+                    for (int nextXIndex = 0; nextXIndex < treesByY[nextY].Count; nextXIndex++)
+                    {
+                        if (treesByY[nextY][nextXIndex] <= startingTree.x)
+                        {
+                            continue;
+                        }
+                        Point2D nextTree = new(treesByY[nextY][nextXIndex], nextY);
+                        if (hasSquare(startingTree, nextTree, treesByY))
+                        {
+                            totalSquares += 1;
+                        }
+                    }
+                }
+            }
         }
 
-        return 0;
+        return totalSquares;
+    }
+
+    private static bool hasSquare(Point2D treeA, Point2D treeB, List<List<int>> treesByY)
+    {
+        // Vector from tree A to B
+        Point2D vector = treeB.Subtract(treeA);
+        Point2D nextVector = vector.Flip().Multiply(new Point2D(-1, 1));
+        Point2D treeC = treeB.Add(nextVector);
+        if (treeC.y < 0 || treeC.y >= treesByY.Count || treeC.x < 0
+            || !treesByY[treeC.y].Contains(treeC.x))
+        {
+            return false;
+        }
+        nextVector = nextVector.Flip().Multiply(new Point2D(-1, 1));
+        Point2D treeD = treeC.Add(nextVector);
+        return (treeD.y >= 0
+            && treeD.y < treesByY.Count
+            && treeD.x >= 0
+            && treesByY[treeD.y].Contains(treeD.x));
     }
 }

@@ -35,13 +35,19 @@ public class Day03Test
     [Fact]
     public void TestPartTwo_ExampleInput()
     {
-        Assert.Equal(1234, Day03.PartTwo(@"C:\Users\calve\source\repos\aoc26\Day03\testCase1.txt"));
+        Assert.Equal(5, Day03.PartTwo(@"C:\Users\calve\source\repos\aoc26\Day03\testCase1.txt"));
     }
 
-    [Fact(Skip = "No second test case")]
+    [Fact]
     public void TestPartTwo_MyTestInput()
     {
-        Assert.Equal(1234, Day03.PartTwo(@"C:\Users\calve\source\repos\aoc26\Day03\testCase2.txt"));
+        Assert.Equal(6, Day03.PartTwo(@"C:\Users\calve\source\repos\aoc26\Day03\testCase3.txt"));
+    }
+
+    [Fact]
+    public void TestPartTwo_MyTestInput4()
+    {
+        Assert.Equal(6, Day03.PartTwo(@"C:\Users\calve\source\repos\aoc26\Day03\testCase4.txt"));
     }
 
     [Fact]

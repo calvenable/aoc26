@@ -22,6 +22,7 @@
     <File Path="Day03/testCase1.txt" />
     <File Path="Day03/testCase2.txt" />
     <File Path="Day03/testCase3.txt" />
+    <File Path="Day03/testCase4.txt" />
     <Project Path="Day03/Day03.Tests/Day03.Tests.csproj" />
     <Project Path="Day03/Day03/Day03.csproj" />
   </Folder>
