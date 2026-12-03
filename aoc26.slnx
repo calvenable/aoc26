@@ -17,6 +17,14 @@
     <Project Path="Day02/Day02.Tests/Day02.Tests.csproj" />
     <Project Path="Day02/Day02/Day02.csproj" />
   </Folder>
+  <Folder Name="/Day03/">
+    <File Path="Day03/input.txt" />
+    <File Path="Day03/testCase1.txt" />
+    <File Path="Day03/testCase2.txt" />
+    <File Path="Day03/testCase3.txt" />
+    <Project Path="Day03/Day03.Tests/Day03.Tests.csproj" />
+    <Project Path="Day03/Day03/Day03.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
     <File Path="template.cs" />
