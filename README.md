@@ -12,7 +12,7 @@ If you want to use the same PowerShell script, you'll also need a config file ca
 - Day 1: Counting IDs of contraptions, gizmos,and apparatuses; finding the most and least common IDs.
 - Day 2: Calculating the distance travelled by farmer robots between colourful waypoints, and working out the furthest they could travel.
 - Day 3: Finding patterns of trees in a forest - either grid-aligned squares, or rotated ones.
-- Day 4: 
+- Day 4: Working out the fewest instructions needed to reprint multicoloured barcodes.
 - Day 5: 
 - Day 6: 
 - Day 7: 
